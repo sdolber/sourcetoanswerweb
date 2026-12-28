@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import EntryDate from '../../components/EntryDate.astro';
+import Footer from '../../components/Footer.astro';
+import Prose from '../../components/Prose.astro';
+import Section from '../../components/Section.astro';
+import Sources from '../../components/Sources.astro';
+import Base from '../../layouts/Base.astro';
+import { getArticles, readingTime } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getArticles()).map((article) => ({ params: { id: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { title, summary, date, draft, sources } = article.data;
+const { Content } = await render(article);
+---
+
+<Base {title} description={summary} type="article" shareImage={`writing/${article.id}`}>
+  <article>
+    <Section first>
+      <h1 class="page-title">{title}</h1>
+      <p class="lede">{summary}</p>
+      <p class="meta facts"><EntryDate {date} {draft} /> <span aria-hidden="true">·</span> {readingTime(article.body)}</p>
+      <Prose><Content /></Prose>
+    </Section>
+    {
+      sources.length > 0 && (
+        <Section>
+          <Sources {sources} />
+        </Section>
+      )
+    }
+  </article>
+  <Footer slot="footer" />
+</Base>
+
+<style>
+  .facts { margin: 20px 0 56px; }
+</style>

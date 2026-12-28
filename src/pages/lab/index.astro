@@ -1,0 +1,31 @@
+---
+import ExperimentPanel from '../../components/ExperimentPanel.astro';
+import Footer from '../../components/Footer.astro';
+import Section from '../../components/Section.astro';
+import Base from '../../layouts/Base.astro';
+import { getExperiments } from '../../lib/content';
+
+const experiments = await getExperiments();
+const intro = "Small working experiments with the code open, including the parts that didn't work.";
+---
+
+<Base title="Lab" description={intro} noindex={experiments.length === 0}>
+  <Section first>
+    <h1 class="page-title">Lab</h1>
+    <p class="lede">{experiments.length > 0 ? intro : 'Nothing published yet.'}</p>
+    {
+      experiments.length > 0 && (
+        <div class="list">
+          {experiments.map((experiment) => (
+            <ExperimentPanel experiment={experiment} heading="h2" dated />
+          ))}
+        </div>
+      )
+    }
+  </Section>
+  <Footer slot="footer" />
+</Base>
+
+<style>
+  .list { display: flex; flex-direction: column; gap: 28px; margin-top: 48px; }
+</style>

@@ -1,0 +1,95 @@
+---
+import { render } from 'astro:content';
+import EntryDate from '../../components/EntryDate.astro';
+import ExperimentLinks from '../../components/ExperimentLinks.astro';
+import Footer from '../../components/Footer.astro';
+import Prose from '../../components/Prose.astro';
+import Section from '../../components/Section.astro';
+import Base from '../../layouts/Base.astro';
+import { getExperiments } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getExperiments()).map((experiment) => ({ params: { id: experiment.id }, props: { experiment } }));
+}
+
+const { experiment } = Astro.props;
+const { title, summary, date, draft, question, didntWork, demo, code } = experiment.data;
+const { Content, headings } = await render(experiment);
+
+if (!draft) {
+  for (const needed of ['What I did', 'What happened']) {
+    if (!headings.some(({ text }) => text === needed)) {
+      throw new Error(`src/content/experiments/${experiment.id}.md needs a "## ${needed}" section before draft can be false`);
+    }
+  }
+}
+---
+
+<Base {title} description={summary} type="article" shareImage={`lab/${experiment.id}`}>
+  <article>
+    <Section first>
+      <h1 class="page-title">{title}</h1>
+      <p class="lede">{summary}</p>
+      <p class="meta facts"><EntryDate {date} {draft} /></p>
+      <ExperimentLinks {title} {demo} {code} />
+    </Section>
+    {
+      question && (
+        <Section>
+          <h2 class="section-title">The question</h2>
+          <p class="question">{question}</p>
+        </Section>
+      )
+    }
+    {
+      experiment.body?.trim() && (
+        <Section>
+          <Prose>
+            <Content />
+          </Prose>
+        </Section>
+      )
+    }
+    {
+      didntWork && (
+        <Section>
+          <div class="failed">
+            <h2>What didn't work</h2>
+            {didntWork.trim().split(/\n\s*\n|\n/).map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </Section>
+      )
+    }
+  </article>
+  <Footer slot="footer" />
+</Base>
+
+<style>
+  .facts { margin-top: 20px; }
+  .question {
+    margin-top: 20px;
+    max-width: 940px;
+    font-size: clamp(27px, 3.5vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .failed {
+    max-width: 760px;
+    margin-top: -24px;
+    padding: clamp(24px, 3.4vw, 44px);
+    background: var(--panel);
+    border-radius: 6px;
+  }
+  .failed h2 {
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    color: var(--rust);
+  }
+  .failed p { margin-top: 16px; font-size: 19px; line-height: 1.65; }
+</style>

@@ -1,0 +1,14 @@
+---
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" noindex>
+  <Section first>
+    <h1 class="page-title">This page has no source.</h1>
+    <p class="lede">The address may be mistyped, or the page may have moved.</p>
+    <p class="more"><a href="/">Go to the homepage</a></p>
+  </Section>
+  <Footer slot="footer" />
+</Base>

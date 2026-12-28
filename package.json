@@ -16,6 +16,7 @@
     "@astrojs/rss": "^4.0.20",
     "astro": "^7.5.3",
     "satori": "^0.67.1",
+    "sharp": "^0.35.6",
     "yaml": "^2.9.1"
   },
   "devDependencies": {

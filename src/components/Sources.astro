@@ -1,0 +1,66 @@
+---
+// The "Sources" list that ends every article: the same line and dots as the
+// number on the homepage, one dot for each source.
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  sources: CollectionEntry<'articles'>['data']['sources'];
+}
+const { sources } = Astro.props;
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+---
+
+<h2>Sources</h2>
+<ol>
+  {
+    sources.map(({ title, by, url, note }) => (
+      <li>
+        <p class="source-title">{url ? <a class="title-link" href={url}>{title}</a> : title}</p>
+        {(by || url) && <p class="meta">{[by, url && host(url)].filter(Boolean).join(', ')}</p>}
+        {note && <p class="note">{note}</p>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  h2 {
+    font-size: clamp(32px, 4.2vw, 54px);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    margin-top: -6px;
+  }
+  ol {
+    max-width: 760px;
+    margin-top: 28px;
+    padding: clamp(24px, 3vw, 40px);
+    background: var(--panel);
+    border-radius: 6px;
+    list-style: none;
+  }
+  li { position: relative; padding: 0 0 28px 32px; }
+  li:last-child { padding-bottom: 0; }
+  li::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    bottom: -14px;
+    left: 6px;
+    width: 2px;
+    background: var(--rule);
+  }
+  li:last-child::before { display: none; }
+  li::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+  .source-title { font-size: 20px; line-height: 1.4; letter-spacing: -0.01em; font-weight: 700; }
+  .meta { margin-top: 2px; overflow-wrap: anywhere; }
+  .note { margin-top: 6px; color: var(--soft); }
+</style>
