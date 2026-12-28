@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { articlePath } from '../lib/content';
+import EntryDate from './EntryDate.astro';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+  /** Large type, for the newest article on the homepage. */
+  lead?: boolean;
+  heading?: 'h2' | 'h3';
+}
+const { article, lead = false, heading: Heading = 'h3' } = Astro.props;
+const { title, summary, date, draft } = article.data;
+---
+
+<article class:list={{ lead }}>
+  <Heading><a class="title-link" href={articlePath(article.id)}>{title}</a></Heading>
+  <p class="summary">{summary}</p>
+  <p class="meta"><EntryDate {date} {draft} /></p>
+</article>
+
+<style>
+  h2, h3 { font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700; }
+  .summary { margin-top: 8px; font-size: 17px; color: var(--soft); }
+  .meta { margin-top: 8px; }
+
+  .lead h2, .lead h3 {
+    font-size: clamp(32px, 4.2vw, 54px);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  .lead .summary { margin-top: 20px; max-width: 540px; font-size: inherit; }
+  .lead .meta { margin-top: 14px; }
+</style>

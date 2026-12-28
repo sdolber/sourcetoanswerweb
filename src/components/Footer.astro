@@ -1,0 +1,57 @@
+---
+// Where the line ends on inner pages. On the homepage it ends at the bio.
+import { site } from '../../site.config';
+interface Props {
+  isHome?: boolean;
+}
+const { isHome = false } = Astro.props;
+---
+
+<footer class:list={{ inner: !isHome }}>
+  {
+    !isHome && (
+      <>
+        <div class="stem" aria-hidden="true" />
+        <div class="end" aria-hidden="true" />
+        <p class="by">
+          Written by {site.author}, a solutions architect. <a href="/#source">About me</a>
+        </p>
+      </>
+    )
+  }
+  <div class="last">
+    <span>{site.name}</span>
+    <span>Views here are my own, not my employer's.</span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    position: relative;
+    padding: 0 var(--gutter) 40px var(--indent);
+    background: var(--green);
+    color: #ffffff;
+    font-size: 16px;
+  }
+  .inner { padding-top: 56px; }
+  .stem {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    width: 2px;
+    height: 64px;
+    background: #ffffff;
+  }
+  .end {
+    position: absolute;
+    top: 62px;
+    left: calc(var(--gutter) - 9px);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+  }
+  .by { font-size: 21px; line-height: 1.5; font-weight: 700; }
+  .last { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+  .inner .last { margin-top: 48px; }
+</style>

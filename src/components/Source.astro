@@ -1,0 +1,69 @@
+---
+// The end of the line: the bio and contact links on the homepage.
+import { site } from '../../site.config';
+---
+
+<section id="source">
+  <div class="stem" aria-hidden="true"></div>
+  <div class="end" aria-hidden="true"></div>
+  <h2>And this is the source.</h2>
+  <div class="columns">
+    <p class="bio">
+      I'm Sebastian. I've spent more than 20 years going from developer to architect, mostly in large institutions where
+      nothing gets replaced overnight. I've modernized data platforms that serve millions of users and helped ship more
+      than a dozen data products for well-known organizations. This is where I write down what I learned.
+    </p>
+    <div class="contact">
+      <p>Working on something similar? I'd like to compare notes.</p>
+      <div class="links">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.linkedin}>LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    padding: 88px var(--gutter) 72px var(--indent);
+    background: var(--green);
+    color: #ffffff;
+  }
+  .stem {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    width: 2px;
+    height: 112px;
+    background: #ffffff;
+  }
+  .end {
+    position: absolute;
+    top: 108px;
+    left: calc(var(--gutter) - 9px);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+  }
+  h2 {
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+  }
+  .columns { display: flex; flex-wrap: wrap; gap: 36px 72px; margin-top: 36px; font-size: 21px; line-height: 1.5; }
+  .bio { flex: 1.4 1 400px; min-width: 0; max-width: 620px; }
+  .contact { flex: 1 1 280px; min-width: 0; }
+  .contact p { font-weight: 700; }
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 10px;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  .links a { padding: 9px 0; overflow-wrap: anywhere; }
+</style>

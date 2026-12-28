@@ -1,0 +1,156 @@
+---
+import { parse } from 'yaml';
+import buildingNextFile from '../content/building-next.yaml?raw';
+import ArticleEntry from '../components/ArticleEntry.astro';
+import ExperimentPanel from '../components/ExperimentPanel.astro';
+import Footer from '../components/Footer.astro';
+import Section from '../components/Section.astro';
+import Source from '../components/Source.astro';
+import Trace from '../components/Trace.astro';
+import Base from '../layouts/Base.astro';
+import { experimentPath, getArticles, getExperiments } from '../lib/content';
+
+const articles = await getArticles();
+const [leadArticle, ...otherArticles] = articles;
+const sideArticles = otherArticles.slice(0, 2);
+
+const experiments = await getExperiments();
+const [leadExperiment, ...otherExperiments] = experiments;
+const olderExperiments = otherExperiments.slice(0, 3);
+
+const buildingNext: { title: string; text: string }[] = parse(buildingNextFile) ?? [];
+---
+
+<Base isHome>
+  <Section first>
+    <h1>Good answers start with good data.</h1>
+    <p class="intro">
+      I'm Sebastian, a solutions architect with more than 20 years in enterprise systems. Source to Answer is where I write
+      about getting company data ready for AI, and test the ideas in small, open experiments.
+    </p>
+    <Trace />
+  </Section>
+
+  <Section>
+    <h2 class="section-title">What I think</h2>
+    <div class="beliefs">
+      <p>Most AI problems are data problems that finally got noticed.</p>
+      <p>If an answer can't show its source, don't put it in front of an executive.</p>
+      <p>You don't have to replace the old system first.</p>
+    </div>
+  </Section>
+
+  {
+    leadArticle && (
+      <Section id="writing">
+        <h2 class="section-title">Writing</h2>
+        <div class="writing">
+          <div class="lead">
+            <ArticleEntry article={leadArticle} lead />
+          </div>
+          {sideArticles.length > 0 && (
+            <div class="side">
+              {sideArticles.map((article) => (
+                <ArticleEntry article={article} />
+              ))}
+            </div>
+          )}
+        </div>
+        {articles.length > 3 && (
+          <p class="more">
+            <a href="/writing/">All writing</a>
+          </p>
+        )}
+      </Section>
+    )
+  }
+
+  {
+    leadExperiment && (
+      <Section id="lab">
+        <h2 class="section-title">Lab</h2>
+        <p class="lab-intro">Small working experiments with the code open, including the parts that didn't work.</p>
+        <ExperimentPanel experiment={leadExperiment} />
+        {olderExperiments.length > 0 && (
+          <div class="grid older">
+            {olderExperiments.map(({ id, data }) => (
+              <article>
+                <h3>
+                  <a class="title-link" href={experimentPath(id)}>
+                    {data.title}
+                  </a>
+                </h3>
+                <p>{data.summary}</p>
+              </article>
+            ))}
+          </div>
+        )}
+        {experiments.length > 4 && (
+          <p class="more">
+            <a href="/lab/">All experiments</a>
+          </p>
+        )}
+        {buildingNext.length > 0 && (
+          <>
+            <h3 class="next-title">Building next</h3>
+            <div class="grid">
+              {buildingNext.map(({ title, text }) => (
+                <p>
+                  <strong>{title}.</strong> {text}
+                </p>
+              ))}
+            </div>
+          </>
+        )}
+      </Section>
+    )
+  }
+
+  <Source />
+  <Footer isHome slot="footer" />
+</Base>
+
+<style>
+  /* A little more room before the green block. */
+  :global(.section:has(+ #source)) { padding-bottom: 112px; }
+
+  h1 {
+    max-width: 900px;
+    font-size: clamp(44px, 7.4vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  .intro { margin-top: 28px; max-width: 640px; font-size: 21px; line-height: 1.5; color: var(--soft); }
+
+  .beliefs {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    max-width: 940px;
+    margin-top: 32px;
+    font-size: clamp(27px, 3.5vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .writing { display: flex; flex-wrap: wrap; gap: 40px 64px; margin-top: 32px; }
+  .lead { flex: 1.5 1 420px; min-width: 0; }
+  .side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+
+  .lab-intro { margin: 8px 0 32px; max-width: 560px; color: var(--soft); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 24px 48px;
+    color: var(--soft);
+  }
+  .grid strong { color: var(--text); }
+  .older { margin-top: 40px; }
+  .older h3 { font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700; }
+  .older p { margin-top: 8px; font-size: 17px; }
+  .next-title { margin: 40px 0 16px; font-size: 19px; font-weight: 700; }
+</style>

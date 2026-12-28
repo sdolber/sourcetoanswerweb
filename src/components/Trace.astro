@@ -1,0 +1,252 @@
+---
+// The number that steps back to its sources.
+//
+// The HTML below is the finished story: every step open, the number struck out.
+// That is what people see without JavaScript. The script right after it turns
+// the parts into buttons and starts at step 0, before the page is painted.
+const steps = [
+  { name: 'Answer', field: '48,210', text: 'The assistant gave one number, with no caveat and no source.' },
+  {
+    name: 'Definition',
+    field: 'active_customer',
+    text: 'It needed a meaning for "active" and used the first one it found. Nobody told it there were others.',
+  },
+  {
+    name: 'Pipeline',
+    field: 'nightly_customer_load',
+    text: 'The nightly job copies customers from the CRM. Billing was never connected to it.',
+  },
+  {
+    name: 'Sources',
+    field: 'crm.accounts, billing.invoices',
+    text: 'Ask both systems the same question and you get two answers.',
+    results: [
+      { value: '48,210', from: 'CRM: logged in during the last 12 months' },
+      { value: '31,874', from: 'Billing: paid an invoice in the last 90 days', wrong: true },
+    ],
+  },
+];
+---
+
+<div class="trace" id="trace">
+  <div class="answer">
+    <p class="ask">How many active customers do we have?</p>
+    <span class="number struck" data-number>48,210</span>
+    <p data-asking hidden>The AI sounds sure. Tap the number to see where it came from.</p>
+    <p class="caught" data-caught>
+      <strong>Two systems, two meanings of "active".</strong> The right reply was a question: which one do you mean?
+    </p>
+    <p class="note">Sample data from a made-up company.</p>
+  </div>
+
+  <ol class="steps">
+    {
+      steps.map((step, i) => (
+        <li class="step reached">
+          <span class="head" data-head aria-controls={`trace-${i}`}>
+            <span class="step-name">{step.name}</span> <span class="field">{step.field}</span>
+          </span>
+          <div class="detail" id={`trace-${i}`} data-detail>
+            <p>{step.text}</p>
+            {step.results ? (
+              <div class="results">
+                {step.results.map(({ value, from, wrong }) => (
+                  <div>
+                    <div class:list={['value', { wrong }]}>{value}</div>
+                    <div class="from">{from}</div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <button type="button" class="back" data-back hidden>
+                Go one step back
+              </button>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="sr-only" role="status" data-status></p>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('trace');
+    const find = (name) => [...root.querySelectorAll(`[data-${name}]`)];
+    const toButton = (el) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      for (const { name, value } of [...el.attributes]) button.setAttribute(name, value);
+      button.append(...el.childNodes);
+      el.replaceWith(button);
+      return button;
+    };
+
+    const heads = find('head').map(toButton);
+    const number = toButton(find('number')[0]);
+    const details = find('detail');
+    const [asking] = find('asking');
+    const [caught] = find('caught');
+    const [status] = find('status');
+    const last = heads.length - 1;
+    let step = 0;
+
+    const show = (n) => {
+      step = n;
+      heads.forEach((head, i) => {
+        head.setAttribute('aria-expanded', i === n);
+        head.parentElement.classList.toggle('reached', i <= n);
+        details[i].hidden = i !== n;
+      });
+      asking.hidden = n === last;
+      caught.hidden = n !== last;
+      number.classList.toggle('struck', n === last);
+      number.setAttribute(
+        'aria-label',
+        n === last ? '48,210, crossed out. Start again' : '48,210. Trace this number back one step'
+      );
+    };
+
+    const text = (el) => el.textContent.replace(/\s+/g, ' ').trim();
+    // Say what changed, for people who can't see it.
+    const announce = () => {
+      const parts = [...details[step].querySelectorAll('p, .value, .from')].map(text);
+      status.textContent = [text(heads[step]), ...parts, step === last ? text(caught) : ''].join('. ').replace(/\.\. /g, '. ');
+    };
+
+    number.addEventListener('click', () => {
+      show(step === last ? 0 : step + 1);
+      announce();
+    });
+    heads.forEach((head, i) =>
+      head.addEventListener('click', () => {
+        show(i);
+        announce();
+      })
+    );
+    find('back').forEach((back) => {
+      back.hidden = false;
+      back.addEventListener('click', () => {
+        show(step + 1);
+        announce();
+        // The button just disappeared, so keep the keyboard at the step it opened.
+        heads[step].focus();
+      });
+    });
+    show(0);
+  })();
+</script>
+
+<style is:global>
+  /* Global because the script creates the buttons. Everything stays under .trace. */
+  .trace {
+    margin-top: 56px;
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--panel);
+    border-radius: 6px;
+    overflow: hidden;
+
+    button { cursor: pointer; }
+
+    .answer {
+      flex: 1 1 340px;
+      min-width: 0;
+      padding: clamp(24px, 3vw, 40px);
+      background: var(--text);
+      color: var(--dark-text);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .ask { font-size: 20px; line-height: 1.4; }
+    .number {
+      align-self: flex-start;
+      padding: 0 0 4px;
+      border: 0;
+      border-bottom: 3px dotted var(--dark-dotted);
+      background: none;
+      font-weight: 800;
+      font-size: clamp(60px, 7.5vw, 92px);
+      line-height: 1;
+      letter-spacing: -0.045em;
+      color: #ffffff;
+    }
+    .number.struck { text-decoration: line-through 6px var(--dark-alert); }
+    .caught { color: #ffffff; }
+    .caught strong { color: var(--dark-alert); }
+    .note { margin-top: auto; font-size: 15px; }
+
+    .steps {
+      flex: 1.5 1 400px;
+      min-width: 0;
+      min-height: 440px;
+      padding: clamp(16px, 2.4vw, 32px);
+      list-style: none;
+    }
+    .step { position: relative; padding-left: 32px; }
+    .step::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--rule);
+    }
+    .step:first-child::before { top: 28px; }
+    .step:last-child::before { bottom: auto; height: 22px; }
+    .step::after {
+      content: '';
+      position: absolute;
+      top: 21px;
+      left: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--dot-idle);
+      background: var(--panel);
+    }
+    .step.reached::after { border-color: var(--green); background: var(--green); }
+
+    .head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 14px;
+      align-items: baseline;
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 0;
+      background: none;
+      border: 0;
+      text-align: left;
+    }
+    .step-name { font-weight: 700; font-size: 19px; }
+    .field {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--small);
+      overflow-wrap: anywhere;
+    }
+    .detail { padding: 0 0 20px; }
+    .detail p { max-width: 480px; color: var(--soft); }
+    .back {
+      margin-top: 14px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--green);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .back:focus-visible { outline-color: var(--text); }
+    .results { display: flex; flex-wrap: wrap; gap: 16px 36px; margin-top: 16px; }
+    .results > div { flex: 1 1 170px; }
+    .value { font-weight: 800; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; }
+    .value.wrong { color: var(--rust); }
+    .from { font-size: 16px; color: var(--soft); }
+  }
+</style>

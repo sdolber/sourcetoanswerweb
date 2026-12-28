@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  demo?: string;
+  code?: string;
+}
+const { title, demo, code } = Astro.props;
+---
+
+{
+  (demo || code) && (
+    <div class="links">
+      {demo && <a class="button" href={demo}>Try the demo<span class="sr-only">: {title}</span></a>}
+      {code && <a class="button-quiet" href={code}>See the code<span class="sr-only">: {title}</span></a>}
+    </div>
+  )
+}
+
+<style>
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+</style>
