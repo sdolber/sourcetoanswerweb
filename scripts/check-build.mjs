@@ -72,7 +72,7 @@ for (const { file, text, raw } of documents) {
 
 // 3. Internal links, images and #anchors that lead nowhere, and third-party files.
 const known = new Set(files);
-const siteUrl = pages[0]?.raw.match(/<meta property="og:url" content="([^"]+)"/)?.[1];
+const siteUrl = read('index.html').match(/<meta property="og:url" content="([^"]+)"/)?.[1];
 const origin = siteUrl && new URL(siteUrl).origin;
 const idsOf = new Map(pages.map(({ file, raw }) => [file, new Set([...raw.matchAll(/\sid="([^"]+)"/g)].map((m) => decode(m[1])))]));
 
