@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import { site } from '../../site.config';
+import { getArticles, getExperiments } from '../lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Path of the share image, without the extension. */
+  shareImage?: string;
+  type?: 'website' | 'article';
+  /** Keep this page out of search engines even after launch. */
+  noindex?: boolean;
+  isHome?: boolean;
+}
+const {
+  title,
+  description = site.description,
+  shareImage = 'home',
+  type = 'website',
+  noindex = false,
+  isHome = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const image = new URL(`/share/${shareImage}.png`, site.url).href;
+
+const menu = [
+  (await getArticles()).length > 0 && { label: 'Writing', href: isHome ? '#writing' : '/writing/' },
+  (await getExperiments()).length > 0 && { label: 'Lab', href: isHome ? '#lab' : '/lab/' },
+  { label: 'About', href: isHome ? '#source' : '/#source' },
+].filter((item) => item !== false);
+const here = (href: string) => (href.startsWith('/') && Astro.url.pathname === href ? 'page' : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {(!site.launched || noindex) && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    {site.launched && <link rel="sitemap" href="/sitemap.xml" />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title ?? site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-sans" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-mono" />
+  </head>
+  <body>
+    <a class="skip" href="#top">Skip to content</a>
+    <header>
+      <a class="name" href={isHome ? '#top' : '/'}>{site.name}</a>
+      <nav aria-label="Main">
+        {menu.map(({ label, href }) => <a href={href} aria-current={here(href)}>{label}</a>)}
+      </nav>
+    </header>
+    <div class="page">
+      <div class="line" aria-hidden="true"></div>
+      <main id="top" tabindex="-1">
+        <slot />
+      </main>
+      <slot name="footer" />
+    </div>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 8px;
+    top: -80px;
+    z-index: 2;
+    padding: 12px 18px;
+    background: var(--text);
+    color: #ffffff;
+  }
+  .skip:focus { top: 8px; }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 32px;
+    padding: 16px var(--gutter);
+  }
+  header a { color: var(--text); text-decoration: none; padding: 10px 0; }
+  header a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+  .name { font-weight: 800; font-size: 21px; letter-spacing: -0.02em; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 17px; font-weight: 500; }
+
+  .page { position: relative; }
+  main:focus { outline: none; }
+  .line {
+    position: absolute;
+    top: 88px;
+    bottom: 0;
+    left: var(--gutter);
+    width: 2px;
+    background: var(--green);
+  }
+</style>

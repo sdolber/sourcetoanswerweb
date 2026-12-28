@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source to Answer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.75}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div style="background: #F0F3EF; color: #11201B; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 18px; line-height: 1.55">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 32px; padding: 16px clamp(20px, 5vw, 72px)">
+<a href="#top" style="font-weight: 800; font-size: 21px; letter-spacing: -0.02em; color: #11201B; text-decoration: none; padding: 10px 0">Source to Answer</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 17px; font-weight: 500">
+<a href="#writing" style="color: #11201B; text-decoration: none; padding: 10px 0">Writing</a>
+<a href="#lab" style="color: #11201B; text-decoration: none; padding: 10px 0">Lab</a>
+<a href="#source" style="color: #11201B; text-decoration: none; padding: 10px 0">About</a>
+</nav>
+</header>
+
+<main id="top" style="position: relative">
+<div aria-hidden="true" style="position: absolute; top: 88px; bottom: 0; left: clamp(20px, 5vw, 72px); width: 2px; background: #0F5A47"></div>
+
+<section style="position: relative; padding: 64px clamp(20px, 5vw, 72px) 96px calc(clamp(20px, 5vw, 72px) + clamp(28px, 5vw, 72px))">
+<div aria-hidden="true" style="position: absolute; top: 88px; left: calc(clamp(20px, 5vw, 72px) - 8px); width: 14px; height: 14px; border-radius: 50%; border: 2px solid #0F5A47; background: #F0F3EF"></div>
+<h1 style="margin: 0; max-width: 900px; font-size: clamp(44px, 7.4vw, 96px); line-height: 1; letter-spacing: -0.045em; font-weight: 800; text-wrap: balance">Good answers start with good data.</h1>
+<p style="margin: 28px 0 0; max-width: 640px; font-size: 21px; line-height: 1.5; color: #42514B">I'm Sebastian, a solutions architect with more than 20 years in enterprise systems. Source to Answer is where I write about getting company data ready for AI, and test the ideas in small, open experiments.</p>
+
+<div style="margin-top: 56px; display: flex; flex-wrap: wrap; background: #FFFFFF; border-radius: 6px; overflow: hidden">
+<div style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: clamp(24px, 3vw, 40px); background: #11201B; color: #FFFFFF; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 20px; line-height: 1.4; color: #C3D1CB">How many active customers do we have?</p>
+<button type="button" data-next data-number aria-label="48,210. Trace this number back one step" style="align-self: flex-start; background: none; border: 0; border-bottom: 3px dotted #7FD1B5; padding: 0 0 4px; cursor: pointer; font-weight: 800; font-size: clamp(60px, 7.5vw, 92px); line-height: 1; letter-spacing: -0.045em; color: #FFFFFF; text-decoration: none; text-decoration-color: #FFB38A; text-decoration-thickness: 6px">48,210</button>
+<div data-when="asking">
+<p style="margin: 0; color: #C3D1CB">The AI sounds sure. Tap the number to see where it came from.</p>
+</div>
+<div data-when="caught" hidden>
+<p style="margin: 0; color: #FFFFFF"><strong style="color: #FFB38A">Two systems, two meanings of "active".</strong> The right reply was a question: which one do you mean?</p>
+</div>
+<p style="margin: auto 0 0; font-size: 15px; color: #C3D1CB">Sample data from a made-up company.</p>
+</div>
+
+<div style="flex: 1.5 1 400px; min-width: 0; box-sizing: border-box; padding: clamp(16px, 2.4vw, 32px); min-height: 440px">
+
+<div style="display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 18px">
+<div aria-hidden="true" style="position: relative">
+<div style="position: absolute; left: 6px; top: 28px; bottom: 0px; width: 2px; background: #BECAC4"></div>
+<div style="position: absolute; top: 21px; left: 0; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #0F5A47; background: #0F5A47"></div>
+</div>
+<div>
+<button type="button" data-step="0" aria-expanded="true" style="display: flex; flex-wrap: wrap; gap: 0 14px; align-items: baseline; width: 100%; min-height: 52px; padding: 12px 0; background: none; border: 0; text-align: left; cursor: pointer"><span style="font-weight: 700; font-size: 19px">Answer</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 15px; color: #4E5D57; overflow-wrap: anywhere">48,210</span></button>
+<div data-detail="0">
+<div style="padding: 0 0 20px">
+<p style="margin: 0; max-width: 480px; color: #42514B">The assistant gave one number, with no caveat and no source.</p>
+
+
+<button type="button" data-next style="margin-top: 14px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: #0F5A47; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer">Go one step back</button>
+
+</div>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 18px">
+<div aria-hidden="true" style="position: relative">
+<div style="position: absolute; left: 6px; top: 0px; bottom: 0px; width: 2px; background: #BECAC4"></div>
+<div style="position: absolute; top: 21px; left: 0; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #80888A; background: #FFFFFF"></div>
+</div>
+<div>
+<button type="button" data-step="1" aria-expanded="false" style="display: flex; flex-wrap: wrap; gap: 0 14px; align-items: baseline; width: 100%; min-height: 52px; padding: 12px 0; background: none; border: 0; text-align: left; cursor: pointer"><span style="font-weight: 700; font-size: 19px">Definition</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 15px; color: #4E5D57; overflow-wrap: anywhere">active_customer</span></button>
+<div data-detail="1" hidden>
+<div style="padding: 0 0 20px">
+<p style="margin: 0; max-width: 480px; color: #42514B">It needed a meaning for "active" and used the first one it found. Nobody told it there were others.</p>
+
+
+<button type="button" data-next style="margin-top: 14px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: #0F5A47; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer">Go one step back</button>
+
+</div>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 18px">
+<div aria-hidden="true" style="position: relative">
+<div style="position: absolute; left: 6px; top: 0px; bottom: 0px; width: 2px; background: #BECAC4"></div>
+<div style="position: absolute; top: 21px; left: 0; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #80888A; background: #FFFFFF"></div>
+</div>
+<div>
+<button type="button" data-step="2" aria-expanded="false" style="display: flex; flex-wrap: wrap; gap: 0 14px; align-items: baseline; width: 100%; min-height: 52px; padding: 12px 0; background: none; border: 0; text-align: left; cursor: pointer"><span style="font-weight: 700; font-size: 19px">Pipeline</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 15px; color: #4E5D57; overflow-wrap: anywhere">nightly_customer_load</span></button>
+<div data-detail="2" hidden>
+<div style="padding: 0 0 20px">
+<p style="margin: 0; max-width: 480px; color: #42514B">The nightly job copies customers from the CRM. Billing was never connected to it.</p>
+
+
+<button type="button" data-next style="margin-top: 14px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 4px; background: #0F5A47; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer">Go one step back</button>
+
+</div>
+</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 18px">
+<div aria-hidden="true" style="position: relative">
+<div style="position: absolute; left: 6px; top: 0px; bottom: calc(100% - 22px); width: 2px; background: #BECAC4"></div>
+<div style="position: absolute; top: 21px; left: 0; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #80888A; background: #FFFFFF"></div>
+</div>
+<div>
+<button type="button" data-step="3" aria-expanded="false" style="display: flex; flex-wrap: wrap; gap: 0 14px; align-items: baseline; width: 100%; min-height: 52px; padding: 12px 0; background: none; border: 0; text-align: left; cursor: pointer"><span style="font-weight: 700; font-size: 19px">Sources</span><span style="font-family: 'Spline Sans Mono', monospace; font-size: 15px; color: #4E5D57; overflow-wrap: anywhere">crm.accounts, billing.invoices</span></button>
+<div data-detail="3" hidden>
+<div style="padding: 0 0 20px">
+<p style="margin: 0; max-width: 480px; color: #42514B">Ask both systems the same question and you get two answers.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 36px; margin-top: 16px">
+<div style="flex: 1 1 170px"><div style="font-weight: 800; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em">48,210</div><div style="font-size: 16px; color: #42514B">CRM: logged in during the last 12 months</div></div>
+<div style="flex: 1 1 170px"><div style="font-weight: 800; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; color: #A63A0C">31,874</div><div style="font-size: 16px; color: #42514B">Billing: paid an invoice in the last 90 days</div></div>
+</div>
+
+
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="position: relative; padding: 0 clamp(20px, 5vw, 72px) 104px calc(clamp(20px, 5vw, 72px) + clamp(28px, 5vw, 72px))">
+<div aria-hidden="true" style="position: absolute; top: 12px; left: calc(clamp(20px, 5vw, 72px) - 8px); width: 14px; height: 14px; border-radius: 50%; border: 2px solid #0F5A47; background: #F0F3EF"></div>
+<h2 style="margin: 0 0 32px; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700">What I think</h2>
+<div style="display: flex; flex-direction: column; gap: 36px; max-width: 940px">
+<p style="margin: 0; font-size: clamp(27px, 3.5vw, 44px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance">Most AI problems are data problems that finally got noticed.</p>
+<p style="margin: 0; font-size: clamp(27px, 3.5vw, 44px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance">If an answer can't show its source, don't put it in front of an executive.</p>
+<p style="margin: 0; font-size: clamp(27px, 3.5vw, 44px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; text-wrap: balance">You don't have to replace the old system first.</p>
+</div>
+</section>
+
+<section id="writing" style="position: relative; padding: 0 clamp(20px, 5vw, 72px) 104px calc(clamp(20px, 5vw, 72px) + clamp(28px, 5vw, 72px))">
+<div aria-hidden="true" style="position: absolute; top: 12px; left: calc(clamp(20px, 5vw, 72px) - 8px); width: 14px; height: 14px; border-radius: 50%; border: 2px solid #0F5A47; background: #F0F3EF"></div>
+<h2 style="margin: 0 0 32px; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700">Writing</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px">
+<article style="flex: 1.5 1 420px; min-width: 0">
+<h3 style="margin: 0; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 800; text-wrap: balance"><a href="#writing" style="color: #0F5A47; text-decoration: none">Your AI problem is probably a data problem</a></h3>
+<p style="margin: 20px 0 0; max-width: 540px; color: #42514B">Four ways I've seen good projects stall before the model was ever the issue, and what I'd do about each one.</p>
+<p style="margin: 14px 0 0; font-size: 16px; color: #4E5D57">[DATE]</p>
+</article>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<article>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700"><a href="#writing" style="color: #0F5A47; text-decoration: none">Your AI pilot worked. Here's why it still won't ship.</a></h3>
+<p style="margin: 8px 0 0; font-size: 17px; color: #42514B">The questions that show up after the demo.</p>
+<p style="margin: 8px 0 0; font-size: 16px; color: #4E5D57">[DATE]</p>
+</article>
+<article>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700"><a href="#writing" style="color: #0F5A47; text-decoration: none">Rebuild it, wrap it or retire it</a></h3>
+<p style="margin: 8px 0 0; font-size: 17px; color: #42514B">How to decide what happens to an old system.</p>
+<p style="margin: 8px 0 0; font-size: 16px; color: #4E5D57">[DATE]</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="lab" style="position: relative; padding: 0 clamp(20px, 5vw, 72px) 112px calc(clamp(20px, 5vw, 72px) + clamp(28px, 5vw, 72px))">
+<div aria-hidden="true" style="position: absolute; top: 12px; left: calc(clamp(20px, 5vw, 72px) - 8px); width: 14px; height: 14px; border-radius: 50%; border: 2px solid #0F5A47; background: #F0F3EF"></div>
+<h2 style="margin: 0; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 700">Lab</h2>
+<p style="margin: 8px 0 32px; max-width: 560px; color: #42514B">Small working experiments with the code open, including the parts that didn't work.</p>
+<article style="background: #FFFFFF; border-radius: 6px; padding: clamp(24px, 3.4vw, 44px); display: flex; flex-wrap: wrap; gap: 28px 56px">
+<div style="flex: 1.3 1 340px; min-width: 0">
+<h3 style="margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; letter-spacing: -0.035em; font-weight: 800">An agent that shows its sources</h3>
+<p style="margin: 14px 0 0; max-width: 500px; color: #42514B">Ask a business question. It answers, shows the definition and tables it used, and says so when it doesn't know.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px">
+<a href="#lab" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 4px; background: #0F5A47; color: #FFFFFF; font-weight: 700; text-decoration: none">Try the demo</a>
+<a href="#lab" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 12px; color: #0F5A47; font-weight: 700">See the code</a>
+</div>
+</div>
+<div style="flex: 1 1 280px; min-width: 0">
+<h4 style="margin: 0; font-size: 18px; font-weight: 700; color: #A63A0C">What didn't work</h4>
+<p style="margin: 8px 0 0; color: #42514B">[ONE HONEST PARAGRAPH: what you tried first, how it failed, what you changed]</p>
+</div>
+</article>
+<h3 style="margin: 40px 0 16px; font-size: 19px; font-weight: 700">Building next</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 48px">
+<p style="margin: 0; color: #42514B"><strong style="color: #11201B">Dataset readiness check.</strong> Scores whether a dataset is fit for AI to use.</p>
+<p style="margin: 0; color: #42514B"><strong style="color: #11201B">Agent gateway.</strong> Agents see only what the person asking is allowed to see.</p>
+<p style="margin: 0; color: #42514B"><strong style="color: #11201B">Before and after.</strong> A small legacy migration, with AI mapping the old system.</p>
+</div>
+</section>
+
+<section id="source" style="position: relative; background: #0F5A47; color: #FFFFFF; padding: 88px clamp(20px, 5vw, 72px) 40px calc(clamp(20px, 5vw, 72px) + clamp(28px, 5vw, 72px))">
+<div aria-hidden="true" style="position: absolute; top: 0; height: 112px; left: clamp(20px, 5vw, 72px); width: 2px; background: #FFFFFF"></div>
+<div aria-hidden="true" style="position: absolute; top: 108px; left: calc(clamp(20px, 5vw, 72px) - 9px); width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF"></div>
+<h2 style="margin: 0; font-size: clamp(40px, 6vw, 76px); line-height: 1; letter-spacing: -0.045em; font-weight: 800">And this is the source.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 36px 72px; margin-top: 36px">
+<p style="margin: 0; flex: 1.4 1 400px; min-width: 0; max-width: 620px; font-size: 21px; line-height: 1.5">I'm Sebastian. I've spent more than 20 years going from developer to architect, mostly in large institutions where nothing gets replaced overnight. I've modernized data platforms that serve millions of users and helped ship more than a dozen data products for well-known organizations. This is where I write down what I learned.</p>
+<div style="flex: 1 1 280px; min-width: 0">
+<p style="margin: 0; font-size: 21px; line-height: 1.5; font-weight: 700">Working on something similar? I'd like to compare notes.</p>
+<div style="display: flex; flex-direction: column; align-items: flex-start; margin-top: 10px">
+<a href="#source" style="color: #FFFFFF; padding: 9px 0">[YOUR EMAIL]</a>
+<a href="#source" style="color: #FFFFFF; padding: 9px 0">[YOUR LINKEDIN]</a>
+</div>
+</div>
+</div>
+<footer style="margin-top: 72px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 16px">
+<span>Source to Answer</span>
+<span>Views here are my own, not my employer's.</span>
+</footer>
+</section>
+</main>
+</div>
+
+<script>
+// Approved behavior of the traceable number. Step 0 is the answer, step 3 the sources.
+let step = 0;
+const $$ = (q) => document.querySelectorAll(q);
+function show(n) {
+  step = n;
+  $$('[data-step]').forEach((b, i) => {
+    b.setAttribute('aria-expanded', i === n);
+    const dot = b.parentElement.previousElementSibling.lastElementChild;
+    dot.style.borderColor = i <= n ? '#0F5A47' : '#80888A';
+    dot.style.background = i <= n ? '#0F5A47' : '#FFFFFF';
+  });
+  $$('[data-detail]').forEach((d, i) => (d.hidden = i !== n));
+  document.querySelector('[data-when="asking"]').hidden = n === 3;
+  document.querySelector('[data-when="caught"]').hidden = n !== 3;
+  document.querySelector('[data-number]').style.textDecorationLine = n === 3 ? 'line-through' : 'none';
+}
+$$('[data-step]').forEach((b, i) => b.addEventListener('click', () => show(i)));
+$$('[data-next]').forEach((b) => b.addEventListener('click', () => show(step === 3 ? 0 : step + 1)));
+</script>
+</body>
+</html>

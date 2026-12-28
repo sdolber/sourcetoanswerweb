@@ -1,0 +1,114 @@
+:root {
+  --bg: #f0f3ef;
+  --panel: #ffffff;
+  --text: #11201b;
+  --soft: #42514b;
+  --small: #4e5d57;
+  --green: #0f5a47;
+  --rust: #a63a0c; /* only for things that went wrong */
+  --rule: #becac4;
+  --dot-idle: #80888a;
+
+  --dark-text: #c3d1cb;
+  --dark-dotted: #7fd1b5;
+  --dark-alert: #ffb38a;
+
+  --gutter: clamp(20px, 5vw, 72px); /* page edge to the line */
+  --indent: calc(var(--gutter) + clamp(28px, 5vw, 72px)); /* page edge to the text */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, p, ol, ul, figure { margin: 0; }
+strong { font-weight: 700; }
+a { color: inherit; }
+a:hover { opacity: 0.75; }
+button { font: inherit; color: inherit; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Shared pieces */
+.section-title {
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.page-title {
+  max-width: 900px;
+  font-size: clamp(38px, 5.6vw, 72px);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.lede {
+  margin-top: 24px;
+  max-width: 640px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.meta { font-size: 16px; color: var(--small); }
+
+.title-link { color: var(--green); text-decoration: none; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: var(--green);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 12px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.more { margin-top: 40px; }
+.more a { display: inline-block; padding: 9px 0; color: var(--green); font-weight: 700; }

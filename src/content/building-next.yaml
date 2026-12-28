@@ -1,0 +1,7 @@
+# The "Building next" list on the homepage. Edit it here.
+- title: Dataset readiness check
+  text: Scores whether a dataset is fit for AI to use.
+- title: Agent gateway
+  text: Agents see only what the person asking is allowed to see.
+- title: Before and after
+  text: A small legacy migration, with AI mapping the old system.

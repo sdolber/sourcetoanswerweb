@@ -1,0 +1,34 @@
+---
+// A stretch of the page with its dot on the line.
+interface Props {
+  id?: string;
+  /** The first section of a page: more room above, and the line starts here. */
+  first?: boolean;
+  label?: string;
+}
+const { id, first = false, label } = Astro.props;
+---
+
+<section id={id} class:list={['section', { first }]} aria-label={label}>
+  <div class="dot" aria-hidden="true"></div>
+  <slot />
+</section>
+
+<style>
+  .section {
+    position: relative;
+    padding: 0 var(--gutter) 104px var(--indent);
+  }
+  .section.first { padding-top: 64px; padding-bottom: 96px; }
+  .dot {
+    position: absolute;
+    top: 12px;
+    left: calc(var(--gutter) - 8px);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--green);
+    background: var(--bg);
+  }
+  .first > .dot { top: 88px; }
+</style>
